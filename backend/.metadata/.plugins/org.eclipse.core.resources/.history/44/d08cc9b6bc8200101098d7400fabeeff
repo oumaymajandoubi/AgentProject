@@ -1,0 +1,85 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dao.AgentRepository;
+import com.example.demo.dao.RoleRepository;
+import com.example.demo.model.Agent;
+import com.example.demo.model.Role;
+
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import java.util.HashSet;
+
+@Service
+public class AgentService {
+
+    @Autowired
+    private AgentRepository agentRepository;
+
+    @Autowired
+    private RoleRepository roleRepository;
+
+    public List<Agent> getAllAgents() {
+        return agentRepository.findAll();
+    }
+
+
+    public Agent createAgent(Agent agent) {
+
+        agent.setUserId(generateUserId());
+
+        Set<Role> roles = new HashSet<>();
+
+        if (agent.getRoles() == null || agent.getRoles().isEmpty()) {
+         
+            Role defaultRole = roleRepository.findByName("ROLE_USER");
+            roles.add(defaultRole);
+        } else {
+          
+            for (Role r : agent.getRoles()) {
+                Role roleEntity = roleRepository.findByName(r.getName());
+                if (roleEntity != null) {
+                    roles.add(roleEntity);
+                }
+            }
+        }
+
+        agent.setRoles(roles);
+        agent.setActive(true);
+
+        return agentRepository.save(agent);
+    }
+
+
+    public Agent updateAgent(String userId, Agent agentDetails) {
+        Agent agent = agentRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("Agent not found"));
+        agent.setFullName(agentDetails.getFullName());
+        agent.setEmail(agentDetails.getEmail());
+        agent.setGender(agentDetails.getGender());
+        agent.setDateOfBirth(agentDetails.getDateOfBirth());
+        agent.setLastLogin(agentDetails.getLastLogin());
+        agent.setUserInfo(agentDetails.getUserInfo());
+        agent.setUserAddress(agentDetails.getUserAddress());
+        agent.setActive(agentDetails.getActive());
+        return agentRepository.save(agent);
+    }
+
+   
+    public void deleteAgent(String userId) {
+        agentRepository.deleteById(userId);
+    }
+
+    private String generateUserId() {
+        Random random = new Random();
+        String letters = "";
+        for (int i = 0; i < 2; i++) {
+            letters += (char) (random.nextInt(26) + (i % 2 == 0 ? 'A' : 'a'));
+        }
+        int numbers = random.nextInt(89999) + 10000;
+        return letters + numbers;
+    }
+}

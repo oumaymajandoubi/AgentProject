@@ -1,0 +1,81 @@
+<div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+  
+  <table mat-table [dataSource]="agents" class="mat-elevation-z8" style="width: 100%;" *ngIf="!loading">
+  
+    <!-- UserId Column -->
+    <ng-container matColumnDef="userId">
+      <th mat-header-cell *matHeaderCellDef>Identifiant</th>
+      <td mat-cell *matCellDef="let agent">{{ agent.userId }}</td>
+    </ng-container>
+  
+    <!-- Full Name Column -->
+    <ng-container matColumnDef="fullName">
+      <th mat-header-cell *matHeaderCellDef>Nom et Prénom</th>
+      <td mat-cell *matCellDef="let agent">{{ agent.fullName }}</td>
+    </ng-container>
+  
+    <!-- Email Column -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let agent">{{ agent.email }}</td>
+    </ng-container>
+  
+    <!-- Email Verified Column -->
+    <ng-container matColumnDef="emailVerified">
+        <th mat-header-cell *matHeaderCellDef>Vérification Email</th>
+        <td mat-cell *matCellDef="let agent">
+          <span class="email-badge" 
+                [ngClass]="agent.userInfo?.emailPecVerified ? 'verified' : 'not-verified'">
+      
+            <ng-container *ngIf="agent.userInfo?.emailPecVerified; else notVerified">
+              <mat-icon class="icon-verified">check_circle</mat-icon>
+              Vérifié
+            </ng-container>
+      
+            <ng-template #notVerified>
+              <mat-icon class="icon-not-verified">cancel</mat-icon>
+              Non Vérifié
+            </ng-template>
+      
+          </span>
+        </td>
+      </ng-container>
+  
+    <!-- Roles Column -->
+    <ng-container matColumnDef="roles">
+      <th mat-header-cell *matHeaderCellDef>Rôles</th>
+      <td mat-cell *matCellDef="let agent">
+        <span *ngFor="let role of agent.roles" class="role-badge" [ngClass]="role.name">{{ role.name.replace('ROLE_', '') }}</span>
+      </td>
+    </ng-container>
+  
+    <!-- Status Column -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Statut</th>
+      <td mat-cell *matCellDef="let agent">
+        <span 
+          class="status-dot" 
+          [ngClass]="(agent.userInfo?.status === 'active') ? 'active' : 'inactive'">
+        </span>
+      </td>
+      
+    </ng-container>
+  
+    <!-- Date of Birth Column -->
+    <ng-container matColumnDef="dateOfBirth">
+      <th mat-header-cell *matHeaderCellDef>Date de Naissance</th>
+      <td mat-cell *matCellDef="let agent">{{ agent.dateOfBirth | date:'mediumDate' }}</td>
+    </ng-container>
+  
+    <!-- Last Login Column -->
+    <ng-container matColumnDef="lastLogin">
+      <th mat-header-cell *matHeaderCellDef>Dernière Connexion</th>
+      <td mat-cell *matCellDef="let agent">{{ agent.lastLogin | date:'short' }}</td>
+    </ng-container>
+  
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  

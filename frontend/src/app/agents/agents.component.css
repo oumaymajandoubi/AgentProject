@@ -1,0 +1,63 @@
+.role-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    margin-right: 4px;
+    font-size: 0.8em;
+    display: inline-block;
+  }
+  
+  .ROLE_USER { background-color: green; }
+  .ROLE_MODERATOR { background-color: orange; }
+  .ROLE_ADMIN { background-color: rgb(19, 108, 176); }
+  
+  .status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  
+  .status-dot.active { background-color: green; }
+  .status-dot.inactive { background-color: red; }
+  
+  .loading-spinner {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+  }
+  
+  .email-badge {
+    padding: 2px 4px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: center;     
+    min-width: 100px;             
+    text-align: center;           
+}
+
+  
+  .email-badge.verified {
+    background-color: rgb(32, 101, 32);
+  }
+  
+  .email-badge.not-verified {
+    background-color: rgba(196, 2, 2, 0.79);
+  }
+  
+  .icon-verified {
+    margin-top: 5px;
+    font-size: 17px;
+    color: white; 
+  }
+  
+  .icon-not-verified {
+    margin-top: 5px;
+    font-size: 17px;
+    color: white; 
+  }
+  
